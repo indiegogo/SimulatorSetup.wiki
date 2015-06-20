@@ -11,13 +11,11 @@ SimulatorSetup has been able to capture and restore the following simulator stat
 Using 'SimulatorSetup' requires
 
 1. Manually setting up your simulator in the state you want to capture 
- 1. i.e. with the permissions 
-1. manually copy and store the simulator in the state 
+ 1. i.e. with the states you want to capture setup (permissions given, Facebook account logged in in Settings.app etc)
+1. Take an iOS simulator snapshot by manually copying and storing simulator internal folder structure
+1. Store the snapshot folder structure with in your project with your tests
+1. Configuring Xcode to restore this simulator snapshot before you run your Acceptance Tests (or Unit Tests run as Application tests)
 
-1. Taking a snapshot of a iOS simulator in a particular state
-2. Configuring Xcode to restore this simulator snapshot before you run your Acceptance Tests (or Unit Tests run as Application tests)
-
-In order to setup a simulator prior to running your user acceptance or Application based unit tests you must first have a snapshot of the simulator in the state 
 
 # Important Note
 This snapshot and setup is done from a blackbox perspective without knowledge or understanding of internal iOS simulator operation. As a result there is a chance it could cause your simulator to get into a broken state. Although typically the any issues can be recovered via a simulator reset, or Xcode re-install, please remember this code is provided as is without warrantee ([See License for full details](https://github.com/IndieGoGo/SimulatorSetup/blob/master/LICENSE))
