@@ -51,7 +51,12 @@ Note: Storing `SimulatorLibraryOverride8` elsewhere will require editing of `Set
 1. In the left column select 'Test' 
 1. Click the arrow '>' to expand out the sub-elements of 'Test'
 1. Click on 'Pre-actions', then press the plus button '+' then select 'New Run Script Action'
-1. Enter `"$PROJECT_DIR/SetupSimulator.sh"`
+1. Replace `Type a script or drag a script file from your workspace to insert its path` with  `"$PROJECT_DIR/SetupSimulator.sh"` 
+1. Press close
+
+# All done!
+
+Now when you build and run your tests, prior to their execution your simulator will be configured using your snapshot. 
 
 # Important Note
 This snapshot and setup is done from a blackbox perspective without knowledge or understanding of internal iOS simulator operation. As a result there is a chance it could cause your simulator to get into a broken state. Although typically the any issues can be recovered via a simulator reset, or Xcode re-install, please remember this code is provided as is without warrantee ([See License for full details](https://github.com/IndieGoGo/SimulatorSetup/blob/master/LICENSE))
