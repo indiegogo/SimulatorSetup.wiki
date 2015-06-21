@@ -6,9 +6,13 @@ SimulatorSetup has been able to capture and restore the following simulator stat
  - Permissions to access Photos, and Contacts
  - Dismissal of the Keyboard emoji information notice
 
+'SimulatorSetup' currently supports iOS8.*, but is expected to work on iOS9 with minor modification.
+
 # Setup Guide
 
-Using 'SimulatorSetup' requires
+## Overview
+
+You use SimulatorSetup as follows: 
 
 1. Manually setting up your simulator in the state you want to capture 
  1. i.e. with the states you want to capture setup (permissions given, Facebook account logged in in Settings.app etc)
@@ -16,6 +20,31 @@ Using 'SimulatorSetup' requires
 1. Store the snapshot folder structure with in your project with your tests
 1. Configuring Xcode to restore this simulator snapshot before you run your Acceptance Tests (or Unit Tests run as Application tests)
 
+## 1. Setup your simulator state
+1. Run your application in the simulator
+1. Perform the require app and simulator steps to setup your simulator state as you want it to be snapshotted.
+1. Background your app
+1. Exit the simulator (important to ensure all state written to disk)
+
+## 2. Take a snapshot of your iOS simulator
+1. In Finder, navigate to ```~/Library/Developer/CoreSimulator/Devices/```
+1. Open most recently modified folder, like `2D723676-AFDD-4AF1-91C4-3F2774318F2A`
+1. Confirm iOS version in device.plist matches your expectation
+1. Select and copy the following folders from ```data/Library```:
+ * ```Accounts```
+ * `BackBoard`
+ * ```DataAccess```
+ * ```IdentityServices```
+ * ```Keychains```
+ * ```Passes```
+ * ```TCC```
+1. In Finder, navigate to your projects folder
+1. Create a folder in your project root called `SimulatorLibraryOverride8`
+13. Paste folders to this location.
 
 # Important Note
 This snapshot and setup is done from a blackbox perspective without knowledge or understanding of internal iOS simulator operation. As a result there is a chance it could cause your simulator to get into a broken state. Although typically the any issues can be recovered via a simulator reset, or Xcode re-install, please remember this code is provided as is without warrantee ([See License for full details](https://github.com/IndieGoGo/SimulatorSetup/blob/master/LICENSE))
+
+# Contributions
+
+Paul Zabelin 
