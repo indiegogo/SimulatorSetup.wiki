@@ -39,12 +39,19 @@ You use SimulatorSetup as follows:
  * ```Passes```
  * ```TCC```
 1. In Finder, navigate to your projects folder
-1. Create a folder in your project root called `SimulatorLibraryOverride8`
+1. Create a folder in your project root ($PROJECT_ROOT) called `SimulatorLibraryOverride8`
 1. Paste folders into your newly created `SimulatorLibraryOverride8` folder. 
+
+Note: Storing `SimulatorLibraryOverride8` elsewhere will require editing of `SetupSimulator.sh`
 
 ## Test Setup in Xcode
 
-1. TODO 
+1. Copy SetupSimulator.sh into your project (these instructions will assume the folder is located in your $PROJECT_ROOT)
+1. Edit your Xcode scheme which runs your tests
+1. In the left column select 'Test' 
+1. Click the arrow '>' to expand out the sub-elements of 'Test'
+1. Click on 'Pre-actions', then press the plus button '+' then select 'New Run Script Action'
+1. Enter `"$PROJECT_DIR/SetupSimulator.sh"`
 
 # Important Note
 This snapshot and setup is done from a blackbox perspective without knowledge or understanding of internal iOS simulator operation. As a result there is a chance it could cause your simulator to get into a broken state. Although typically the any issues can be recovered via a simulator reset, or Xcode re-install, please remember this code is provided as is without warrantee ([See License for full details](https://github.com/IndieGoGo/SimulatorSetup/blob/master/LICENSE))
