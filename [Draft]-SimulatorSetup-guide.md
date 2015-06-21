@@ -40,7 +40,11 @@ You use SimulatorSetup as follows:
  * ```TCC```
 1. In Finder, navigate to your projects folder
 1. Create a folder in your project root called `SimulatorLibraryOverride8`
-13. Paste folders to this location.
+1. Paste folders into your newly created `SimulatorLibraryOverride8` folder. 
+
+## Test Setup in Xcode
+
+1. TODO 
 
 # Important Note
 This snapshot and setup is done from a blackbox perspective without knowledge or understanding of internal iOS simulator operation. As a result there is a chance it could cause your simulator to get into a broken state. Although typically the any issues can be recovered via a simulator reset, or Xcode re-install, please remember this code is provided as is without warrantee ([See License for full details](https://github.com/IndieGoGo/SimulatorSetup/blob/master/LICENSE))
